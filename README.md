@@ -1,4 +1,6 @@
-# Orbitarium
+# Orbitarium 0.10-Beta (Very First Version)
+
+This is version 0.10-Beta, the very first version of Orbitarium. Expect rough edges, and expect behavior, options, and file layout to change between versions. The physics has been checked against a second implementation, but the renderer has had limited testing across GPUs and drivers. Please report problems using the guidelines in CONTRIBUTING.md.
 
 A 3D proton synchrotron simulator. The machine is rendered with signed distance fields and ray marching (no polygons, no meshes), and the beam is tracked with relativistic accelerator physics.
 
@@ -99,6 +101,14 @@ Options: --turns, --report, --bunches, --per-bunch, --injection-gev, --extractio
 
 Output columns: turn, kinetic_gev, dipole_tesla, alive, x_rms_mm, y_rms_mm, delta_rms.
 
+## Known limitations
+
+- The renderer has had limited testing across hardware. Shader compile errors on some drivers are possible.
+- Space charge, synchrotron radiation, and particle-particle interaction are not modelled.
+- The lattice is fixed. Changing it requires editing `orbitarium/lattice.py` and the matching values in the C++ tracker.
+- There is no automated test suite.
+- The default RF voltage is higher than a real machine of this size would use, so that the ramp is quick to watch.
+
 ## Layout
 
     main.py                     application entry point
@@ -118,3 +128,4 @@ Output columns: turn, kinetic_gev, dipole_tesla, alive, x_rms_mm, y_rms_mm, delt
 ## Rendering notes
 
 The ring has 16-fold rotational symmetry and mirror symmetry within each cell. The shader folds space into one half-cell, so each cell's geometry is a single SDF evaluation. Dipoles are swept rounded-box profiles along a circular arc. Quadrupoles, RF cavities, pedestals and the pipe are built from rounded boxes and cylinders combined with smooth unions and bored out with subtraction. Particles are drawn as small glows tested against the ray-marched depth, so surfaces occlude them.
+
